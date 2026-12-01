@@ -16,8 +16,14 @@ func TestEbusEmisiActions_AreDistinct(t *testing.T) {
 		v1.EbusEmisiActionAllotmentStarted,
 		v1.EbusEmisiActionSeriesCancelled,
 		v1.EbusEmisiActionPipelineCancelled,
+		v1.EbusEmisiActionAllotmentClosed,
+		v1.EbusEmisiActionFundStatusImported,
+		v1.EbusEmisiActionAllotmentRequested,
+		v1.EbusEmisiActionAllotmentFinalized,
+		v1.EbusEmisiActionFinalStatusImported,
 	}
-	want := []string{"offering_started", "allotment_started", "series_cancelled", "pipeline_cancelled"}
+	want := []string{"offering_started", "allotment_started", "series_cancelled", "pipeline_cancelled",
+		"allotment_closed", "fund_status_imported", "allotment_requested", "allotment_finalized", "final_status_imported"}
 	for i, got := range actions {
 		if got != want[i] {
 			t.Fatalf("action %d = %q, want %q", i, got, want[i])

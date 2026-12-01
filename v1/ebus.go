@@ -18,9 +18,30 @@ const (
 	// Sent by ebus-pipeline when the emisi moves to cancelled; ebus-order drops the
 	// active orders of every series of that emisi.
 	EbusEmisiActionPipelineCancelled = "pipeline_cancelled"
+	// Sent by ebus-pipeline when the emisi moves to closed in the allotment stage;
+	// starts the allotment chain (emisi stays processing). ebus-order rejects the
+	// allotment orders that are not approved yet, then the emisi waits for the
+	// KPEI fund-status file.
+	EbusEmisiActionAllotmentClosed = "allotment_closed"
+	// Sent by ebus-sync once the KPEI fund-status file is imported into the ledger;
+	// ebus-order writes eligible_nominal and drops the orders whose status is N.
+	EbusEmisiActionFundStatusImported = "fund_status_imported"
+	// Sent by ebus-order when the eligible orders are final; ebus-allotment runs
+	// the allotment engine and stores the result for manual review.
+	EbusEmisiActionAllotmentRequested = "allotment_requested"
+	// Sent by ebus-allotment after an officer approves the result; ebus-order
+	// writes allotment_nominal and allotment_status_id, and ebus-sync uploads
+	// FinalAllotmentIPOEBUS then waits for the KPEI final-status file.
+	EbusEmisiActionAllotmentFinalized = "allotment_finalized"
+	// Sent by ebus-sync once the KPEI final-status file is imported; ebus-order
+	// drops the orders whose status is N and the last step moves process_state
+	// back to published.
+	EbusEmisiActionFinalStatusImported = "final_status_imported"
 )
 
-// EbusEmisiProcessEvent: ebus-pipeline -> ebus-order, topic ebus-emisi-process-events.
+// EbusEmisiProcessEvent: topic ebus-emisi-process-events. Sent by whichever service
+// holds the active step; every subscriber must ignore the actions it does not own
+// before claiming (no claim, no failure write, emisi stays processing).
 type EbusEmisiProcessEvent struct {
 	ProcessID string    `json:"process_id"` // UUIDv7; sama dengan EbusEmisiProcessDetail.ProcessID
 	EmisiID   uint64    `json:"emisi_id"`

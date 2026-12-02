@@ -45,6 +45,18 @@ func TestEbusEmisiActionOrderUploaded_Value(t *testing.T) {
 	}
 }
 
+func TestEbusEmisiActionFundStatusImported_Value(t *testing.T) {
+	if v1.EbusEmisiActionFundStatusImported != "fund_status_imported" {
+		t.Fatalf("got %q", v1.EbusEmisiActionFundStatusImported)
+	}
+}
+
+func TestEbusEmisiActionAllotmentRequested_Value(t *testing.T) {
+	if v1.EbusEmisiActionAllotmentRequested != "allotment_requested" {
+		t.Fatalf("got %q", v1.EbusEmisiActionAllotmentRequested)
+	}
+}
+
 func TestEbusEmisiProcessDetail_OmitsUnsetFields(t *testing.T) {
 	d := v1.EbusEmisiProcessDetail{ProcessID: "p1", Action: v1.EbusEmisiActionOfferingStarted,
 		RequestedAt: time.Date(2026, 11, 11, 0, 0, 0, 0, time.UTC)}

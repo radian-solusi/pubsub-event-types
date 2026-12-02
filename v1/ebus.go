@@ -27,8 +27,13 @@ const (
 	// ebus-order writes eligible_nominal and drops the orders whose status is N.
 	EbusEmisiActionFundStatusImported = "fund_status_imported"
 	// Sent by ebus-order when the eligible orders are final; ebus-allotment runs
-	// the allotment engine and stores the result for manual review.
+	// the allotment engine and stores the result for manual review. ebus-allotment
+	// ends this step with a Handoff to allotment_review, without an event.
 	EbusEmisiActionAllotmentRequested = "allotment_requested"
+	// Written by ebus-allotment into process_state_detail after the allotment run
+	// is stored as a draft; no subscriber. The emisi stays processing until an
+	// officer approves (-> allotment_finalized), rejects or reruns the run.
+	EbusEmisiActionAllotmentReview = "allotment_review"
 	// Sent by ebus-allotment after an officer approves the result; ebus-order
 	// writes allotment_nominal and allotment_status_id, and ebus-sync uploads
 	// FinalAllotmentIPOEBUS then waits for the KPEI final-status file.

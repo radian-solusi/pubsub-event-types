@@ -21,9 +21,10 @@ func TestEbusEmisiActions_AreDistinct(t *testing.T) {
 		v1.EbusEmisiActionAllotmentRequested,
 		v1.EbusEmisiActionAllotmentFinalized,
 		v1.EbusEmisiActionFinalStatusImported,
+		v1.EbusEmisiActionOrderUploaded,
 	}
 	want := []string{"offering_started", "allotment_started", "series_cancelled", "pipeline_cancelled",
-		"allotment_closed", "fund_status_imported", "allotment_requested", "allotment_finalized", "final_status_imported"}
+		"allotment_closed", "fund_status_imported", "allotment_requested", "allotment_finalized", "final_status_imported", "order_uploaded"}
 	for i, got := range actions {
 		if got != want[i] {
 			t.Fatalf("action %d = %q, want %q", i, got, want[i])
@@ -35,6 +36,12 @@ func TestEbusEmisiActions_AreDistinct(t *testing.T) {
 			t.Fatalf("duplicate action %q", a)
 		}
 		seen[a] = struct{}{}
+	}
+}
+
+func TestEbusEmisiActionOrderUploaded_Value(t *testing.T) {
+	if v1.EbusEmisiActionOrderUploaded != "order_uploaded" {
+		t.Fatalf("got %q", v1.EbusEmisiActionOrderUploaded)
 	}
 }
 

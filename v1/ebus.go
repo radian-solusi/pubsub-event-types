@@ -37,6 +37,10 @@ const (
 	// drops the orders whose status is N and the last step moves process_state
 	// back to published.
 	EbusEmisiActionFinalStatusImported = "final_status_imported"
+	// Written by ebus-sync into process_state_detail after OrderIPOEBUS and its
+	// check file are uploaded; no subscriber. The emisi stays processing until the
+	// KPEI fund-status file is imported (stage 2 polls this action).
+	EbusEmisiActionOrderUploaded = "order_uploaded"
 )
 
 // EbusEmisiProcessEvent: topic ebus-emisi-process-events. Sent by whichever service

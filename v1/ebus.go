@@ -46,6 +46,10 @@ const (
 	// check file are uploaded; no subscriber. The emisi stays processing until the
 	// KPEI fund-status file is imported (stage 2 polls this action).
 	EbusEmisiActionOrderUploaded = "order_uploaded"
+	// Written by ebus-sync into process_state_detail after FinalAllotmentIPOEBUS and
+	// its check file are uploaded; no subscriber. The emisi stays processing until
+	// the KPEI final-status file is imported (kpei-final-status-import polls this action).
+	EbusEmisiActionFinalAllotmentUploaded = "final_allotment_uploaded"
 )
 
 // EbusEmisiProcessEvent: topic ebus-emisi-process-events. Sent by whichever service

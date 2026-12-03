@@ -23,9 +23,10 @@ func TestEbusEmisiActions_AreDistinct(t *testing.T) {
 		v1.EbusEmisiActionAllotmentFinalized,
 		v1.EbusEmisiActionFinalStatusImported,
 		v1.EbusEmisiActionOrderUploaded,
+		v1.EbusEmisiActionFinalAllotmentUploaded,
 	}
 	want := []string{"offering_started", "allotment_started", "series_cancelled", "pipeline_cancelled",
-		"allotment_closed", "fund_status_imported", "allotment_requested", "allotment_review", "allotment_finalized", "final_status_imported", "order_uploaded"}
+		"allotment_closed", "fund_status_imported", "allotment_requested", "allotment_review", "allotment_finalized", "final_status_imported", "order_uploaded", "final_allotment_uploaded"}
 	for i, got := range actions {
 		if got != want[i] {
 			t.Fatalf("action %d = %q, want %q", i, got, want[i])
@@ -104,5 +105,11 @@ func TestEbusEmisiProcessDetail_RoundTripSetFields(t *testing.T) {
 	}
 	if got.ClaimedAt == nil || got.FinishedAt == nil || got.Result["dropped"] != 2 || got.Error != "x" {
 		t.Fatalf("round trip lost fields: %s", b)
+	}
+}
+
+func TestEbusEmisiActionFinalAllotmentUploaded_Value(t *testing.T) {
+	if v1.EbusEmisiActionFinalAllotmentUploaded != "final_allotment_uploaded" {
+		t.Fatalf("got %q", v1.EbusEmisiActionFinalAllotmentUploaded)
 	}
 }
